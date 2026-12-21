@@ -1,4 +1,4 @@
-# HipponySync 1.0 for Windows
+# HipponySync 2.0 for Windows
 
 Start with the [verification report](REPORT.md) for the failure traces, fixes and test instructions. The [crash model](Crash.tla) checks one file at a time. Use [Crash.cfg](Crash.cfg) for the revised protocol. The [test log](results.txt) and [source checksums](source.sha256) identify the tested inputs.
 

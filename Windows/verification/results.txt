@@ -25,7 +25,7 @@ Witness expected counterexample
 /\ pc = 12
 /\ disk = {"A", "N"}
 TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
-Finished computing initial states: 6 distinct states generated at 2026-12-21 10:53:04.
+Finished computing initial states: 6 distinct states generated at 2026-12-21 12:56:12.
 Model checking completed. No error has been found.
 530 states generated, 304 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 14.
@@ -37,23 +37,23 @@ The depth of the complete state graph search is 14.
     --- PASS: TestFlushFailure/add-4 (0.01s)
     --- PASS: TestFlushFailure/replace-1 (0.00s)
     --- PASS: TestFlushFailure/replace-2 (0.01s)
-    --- PASS: TestFlushFailure/replace-3 (0.02s)
-    --- PASS: TestFlushFailure/replace-4 (0.02s)
+    --- PASS: TestFlushFailure/replace-3 (0.01s)
+    --- PASS: TestFlushFailure/replace-4 (0.01s)
     --- PASS: TestFlushFailure/keep-1 (0.00s)
     --- PASS: TestFlushFailure/keep-2 (0.01s)
     --- PASS: TestFlushFailure/keep-3 (0.02s)
     --- PASS: TestFlushFailure/keep-4 (0.01s)
---- PASS: TestAbruptExit (0.13s)
+--- PASS: TestAbruptExit (0.12s)
     --- PASS: TestAbruptExit/keep-true-step-1 (0.02s)
-    --- PASS: TestAbruptExit/keep-true-step-2 (0.03s)
-    --- PASS: TestAbruptExit/keep-true-step-3 (0.03s)
-    --- PASS: TestAbruptExit/keep-false-step-1 (0.03s)
-    --- PASS: TestAbruptExit/keep-false-step-2 (0.03s)
+    --- PASS: TestAbruptExit/keep-true-step-2 (0.02s)
+    --- PASS: TestAbruptExit/keep-true-step-3 (0.02s)
+    --- PASS: TestAbruptExit/keep-false-step-1 (0.02s)
+    --- PASS: TestAbruptExit/keep-false-step-2 (0.02s)
 --- PASS: TestBadPrepareReadback (0.04s)
     --- PASS: TestBadPrepareReadback/plan.json (0.01s)
     --- PASS: TestBadPrepareReadback/new (0.01s)
     --- PASS: TestBadPrepareReadback/backup (0.01s)
---- PASS: TestContribute (0.03s)
+--- PASS: TestContribute (0.02s)
 --- PASS: TestOverwrite (0.01s)
 --- PASS: TestChanged (0.01s)
     --- PASS: TestChanged/source (0.01s)

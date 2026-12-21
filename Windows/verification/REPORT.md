@@ -1,6 +1,6 @@
 # Windows file transaction verification
 
-**HipponySync 1.0 for Windows.** Use disposable data on an isolated test machine. The model found data loss and false-success traces under the original ordering. No invariant failure remained under the revised ordering and stated assumptions. There is no certification of physical power-loss behavior.
+**HipponySync 2.0 for Windows.** Use disposable data on an isolated test machine. The model found data loss and false-success traces under the original ordering. No invariant failure remained under the revised ordering and stated assumptions. There is no certification of physical power-loss behavior.
 
 ## Reproductions
 
