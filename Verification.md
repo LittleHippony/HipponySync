@@ -1,6 +1,6 @@
-# HipponySync 1.0 · 验证范围与限制
+# HipponySync 2.0 · 验证范围与限制
 
-[返回下载页 · Downloads](README.md) · [SHA-256](https://github.com/LittleHippony/HipponySync/releases/download/v1.0/SHA256SUMS.txt) · [Windows 源码与验证记录 · Windows source and evidence](https://github.com/LittleHippony/HipponySync/releases/download/v1.0/HipponySync-1.0-Windows-source.zip)
+[返回下载页 · Downloads](README.md) · [SHA-256](https://github.com/LittleHippony/HipponySync/releases/download/v2.0/SHA256SUMS.txt) · [Windows 源码与验证记录 · Windows source and evidence](https://github.com/LittleHippony/HipponySync/releases/download/v2.0/HipponySync-2.0-Windows-source.zip)
 
 **重要资料请保留独立副本。** 模型只覆盖指定的故障和假设。两个平台都没有进行真实断电测试。  
 **Keep a separate backup of important files.** Each model checks specific assumptions about storage and failures. Neither platform was subjected to physical power cuts.
@@ -32,21 +32,21 @@ The Mac package contains the tested application code. All executable bytes befor
 
 The model covers one file at a time. It assumes an unchanged source, a single writer, a stable volume and successful flushes that persist both file data and directory changes. A batch can stop after earlier files have been committed. Device corruption, controller failures and human mistakes during recovery remain possible.
 
-See `verification/REPORT.md` in the [Windows source ZIP](https://github.com/LittleHippony/HipponySync/releases/download/v1.0/HipponySync-1.0-Windows-source.zip) for the model, test evidence, reproduction commands and limitations. The Windows ZIP includes manual recovery instructions in `README.md`.
+See `verification/REPORT.md` in the [Windows source ZIP](https://github.com/LittleHippony/HipponySync/releases/download/v2.0/HipponySync-2.0-Windows-source.zip) for the model, test evidence, reproduction commands and limitations. The Windows ZIP includes manual recovery instructions in `README.md`.
 
 ## 检查下载 · Check your download
 
-从[校验清单](https://github.com/LittleHippony/HipponySync/releases/download/v1.0/SHA256SUMS.txt)中找到对应文件名，核对计算结果。若不一致，请停止安装。  
-Compare the result with the matching filename in [SHA256SUMS.txt](https://github.com/LittleHippony/HipponySync/releases/download/v1.0/SHA256SUMS.txt). Stop if the values differ.
+从[校验清单](https://github.com/LittleHippony/HipponySync/releases/download/v2.0/SHA256SUMS.txt)中找到对应文件名，核对计算结果。若不一致，请停止安装。  
+Compare the result with the matching filename in [SHA256SUMS.txt](https://github.com/LittleHippony/HipponySync/releases/download/v2.0/SHA256SUMS.txt). Stop if the values differ.
 
 **macOS · Terminal**
 
 ```sh
-cd ~/Downloads && shasum -a 256 HipponySync-1.0-macOS-arm64.dmg
+cd ~/Downloads && shasum -a 256 HipponySync-2.0-macOS-arm64.dmg
 ```
 
 **Windows · PowerShell**
 
 ```powershell
-Get-FileHash -Algorithm SHA256 "$HOME\Downloads\HipponySync-1.0-Windows.zip"
+Get-FileHash -Algorithm SHA256 "$HOME\Downloads\HipponySync-2.0-Windows.zip"
 ```
