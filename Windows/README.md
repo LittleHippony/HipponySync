@@ -1,4 +1,4 @@
-# HipponySync 1.0 for Windows
+# HipponySync 2.0 for Windows
 
 **Windows testing status.** Sync requires Windows administrator privileges for [volume flushing](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-flushfilebuffers). The app does not request elevation automatically. Use an isolated test machine and trusted folders only. The Windows binaries have been cross-compiled and have not been run on Windows. See [verification results and limitations](verification/REPORT.md).
 
