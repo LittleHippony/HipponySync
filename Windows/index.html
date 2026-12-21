@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HipponySync 1.0 · Windows</title><link rel="icon" href="/logo.png">
+<style>
+*{box-sizing:border-box}body{background:#f3f6fa;color:#18283e;font:15px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif;margin:0}
+main{max-width:1100px;margin:auto;padding:4vh 4vw}header,section,.row,footer{display:flex;align-items:center;gap:14px}
+header{margin-bottom:28px}header img{width:56px}h1,h2,p{margin:0}h1{font-size:25px;letter-spacing:-1px}h2{font-size:17px}
+small,p,footer{color:#53667e;font-size:13px}button,input,select{font:inherit;padding:9px 14px;border:1px solid #ccd8e6;border-radius:9px;background:white;color:#243954;min-width:0}
+button,select{cursor:pointer}button:hover{background:#ecf2fc}button:disabled{opacity:.47;cursor:default}
+.primary{background:#1c61cd;color:white;border-color:transparent;font-weight:600}.primary:hover{background:#174da1}
+.push{margin-left:auto}article{border:1px solid #dfe6ef;border-radius:18px;background:white;padding:24px;margin-bottom:18px;box-shadow:0 3px 12px #24395406}
+section>div{flex:1;min-width:0}label{display:block;margin-bottom:10px;font-weight:600}.row input{flex:1}.row{gap:8px}
+hr{border:0;border-top:1px solid #e6ebf1;margin:20px 0}strong{color:#1758b8}aside{margin:16px 0;overflow-wrap:anywhere;white-space:pre-line}
+#list{max-height:48vh;overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}th{position:sticky;top:0;background:#f3f6fa;color:#51647b}
+td,th{padding:12px;border-bottom:1px solid #eef2f6}td:first-child{overflow-wrap:anywhere;max-width:340px}td:last-child{min-width:130px}td small{display:block}
+footer,.wrap{flex-wrap:wrap}.error{color:#aa3327}#arrow{align-self:flex-end;margin-bottom:8px;font-size:20px}#status:empty{display:none}
+@media(max-width:760px){section{display:block}section>div+span{display:none}section>div{margin-bottom:14px}article{padding:16px}.row.wrap>*{margin-left:0}td{min-width:120px}}
+</style>
+<main>
+<header><img src="/logo.png" alt=""><div><h1>HipponySync</h1><p>Windows 1.0 · 单向备份</p></div><button class="push" id="quit">退出应用</button></header>
+<article>
+<section>
+<div><label for="a">A　工作文件夹</label><div class="row"><input id="a" placeholder="D:\Work"><button id="pa">选择</button></div></div>
+<span id="arrow">→</span>
+<div><label for="b">B　备份文件夹</label><div class="row"><input id="b" placeholder="E:\Backup"><button id="pb">选择</button></div></div>
+</section>
+<hr><div class="row wrap"><p>只从 A 写入 B，保留 B 中独有的文件。<br>自动跳过符号链接和特殊系统文件。</p><button class="primary push" id="preview">预览操作</button></div>
+</article>
+<aside id="status" role="status"></aside>
+<article>
+<div class="row wrap"><h2>操作预览</h2><small id="summary">选择两个文件夹后开始预览</small><select class="push" id="filter" aria-label="筛选"><option value="">全部操作</option><option value="add">新增</option><option value="mkdir">新建目录</option><option value="update">更新</option><option value="skip">跳过</option></select></div>
+<hr><div id="list"><table><thead><tr><th>相对路径</th><th>工作盘修改时间</th><th>备份盘修改时间</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table></div>
+<hr><footer><span id="counts">覆盖会替换 B 的旧版本，保留两份会给旧文件加 old_ 前缀。</span><button class="push" id="keep">全部保留两份</button><button class="primary" id="apply" disabled>开始同步</button></footer>
+</article>
+<p>此 Windows 版本尚未在实机验证，请仅用测试副本。写入 NTFS 或 exFAT 需要管理员权限才能刷新磁盘。同步时请勿修改文件、拔盘或关闭电脑。中断后请先检查备份盘的恢复目录。</p>
+</main>
+<script>
+const $=id=>document.getElementById(id),secret=location.hash.slice(1),label={mkdir:'新建目录',add:'新增',update:'更新',skip:'跳过'};
+let plan,keep=Object.create(null),busy=false;
+const actions=()=>plan?.Rows.filter(r=>r.Action!=='skip')||[];
+const updates=()=>plan?.Rows.filter(r=>r.Action==='update')||[];
+async function call(path,data={}){
+ const res=await fetch('/'+path,{method:'POST',headers:{'X-Session':secret,'Content-Type':'application/json'},body:JSON.stringify(data)});
+ if(!res.ok)throw Error('应用忙或会话失效，请检查应用。');
+ const value=await res.json();if(value?.error)throw Error(value.error);return value
+}
+function status(s,error=false){$('status').textContent=s;$('status').className=error?'error':''}
+function controls(){
+ document.querySelectorAll('button,input,select').forEach(e=>e.disabled=busy);
+ $('apply').disabled=busy||!actions().length;$('keep').disabled=busy||!updates().length;
+ $('preview').disabled=busy||!$('a').value||!$('b').value
+}
+function render(){
+ $('rows').replaceChildren();
+ $('summary').textContent=plan?'待执行 '+actions().length+' 项 · 跳过 '+(plan.Rows.length-actions().length)+' 项':'选择两个文件夹后开始预览';
+ for(const r of plan?.Rows||[]){
+ if($('filter').value&&r.Action!==$('filter').value)continue;
+ const tr=$('rows').insertRow();
+ for(const text of [r.Path,r.SourceTime,r.BackupTime||'—'])tr.insertCell().textContent=text;
+ const c=tr.insertCell();
+ if(r.Action!=='update'){c.textContent=r.Reason?'跳过 · '+r.Reason:label[r.Action];continue}
+ const select=document.createElement('select'),hint=document.createElement('small');
+ select.add(new Option('覆盖','0'));select.add(new Option('保留两份','1'));select.value=keep[r.Path]?'1':'0';
+ select.setAttribute('aria-label',r.Path);select.onchange=()=>{keep[r.Path]=select.value==='1';hint.textContent=keep[r.Path]?r.Archive:''};
+ select.onchange();c.append(select,hint)
+ }
+ controls()
+}
+function reset(){plan=null;keep=Object.create(null);$('filter').value='';status('');render()}
+async function run(message,fn){
+ if(busy)return;busy=true;controls();status(message);
+ try{await fn()}catch(e){status(e.message,true)}finally{busy=false;controls()}
+}
+for(const id of ['a','b']){
+ $(id).oninput=reset;$('p'+id).onclick=()=>run('请选择文件夹…',async()=>{const path=await call('pick');if(path){$(id).value=path;reset()}else status('')})
+}
+$('preview').onclick=()=>{reset();run('正在读取并校验文件，预览期间不会写入备份盘…',async()=>{
+ plan=await call('preview',{A:$('a').value,B:$('b').value});render();status(actions().length?'请确认下方操作，默认覆盖较旧的备份。':'没有需要同步的项目。')
+})};
+$('filter').onchange=render;
+$('keep').onclick=()=>{for(const r of updates())keep[r.Path]=true;render()};
+$('apply').onclick=()=>{
+ const n=updates().filter(r=>keep[r.Path]).length;
+ if(!confirm('确认从 '+plan.A+' 写入 '+plan.B+'？\n将执行全部 '+actions().length+' 项（含筛选隐藏项）。\n覆盖 '+(updates().length-n)+' 个，保留两份 '+n+' 个。'))return;
+ const req={ID:plan.ID,Keep:keep};reset();run('正在复制并校验，请保持磁盘连接…',async()=>status('已完成 '+await call('apply',req)+' 项操作。'))
+};
+$('quit').onclick=()=>run('',async()=>{await call('quit');document.querySelector('main').textContent='已退出 HipponySync，可关闭此页面。'});
+setInterval(()=>{if(!busy)call('alive').catch(()=>status('连接已断开，请重新打开应用。',true))},60000);
+controls()
+</script></html>

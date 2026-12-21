@@ -1,0 +1,72 @@
+Legacy expected counterexample
+/\ pc = 5
+/\ disk = {"D"}
+/\ fs = "exFAT"
+/\ mode = "replace"
+/\ pc = 5
+/\ disk = {}
+LegacyNTFS expected counterexample
+/\ pc = 12
+/\ disk = {}
+/\ fs = "NTFS"
+/\ mode = "add"
+/\ pc = 12
+/\ disk = {}
+NoCommit expected counterexample
+/\ fs = "exFAT"
+/\ mode = "replace"
+/\ pc = 10
+/\ disk = {"J"}
+Witness expected counterexample
+/\ pc = 12
+/\ disk = {"D"}
+/\ fs = "NTFS"
+/\ mode = "keep"
+/\ pc = 12
+/\ disk = {"A", "N"}
+TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
+Finished computing initial states: 6 distinct states generated at 2026-12-21 10:53:04.
+Model checking completed. No error has been found.
+530 states generated, 304 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 14.
+--- PASS: TestPendingRecoveryAfterPreview (0.00s)
+--- PASS: TestFlushFailure (0.13s)
+    --- PASS: TestFlushFailure/add-1 (0.00s)
+    --- PASS: TestFlushFailure/add-2 (0.02s)
+    --- PASS: TestFlushFailure/add-3 (0.01s)
+    --- PASS: TestFlushFailure/add-4 (0.01s)
+    --- PASS: TestFlushFailure/replace-1 (0.00s)
+    --- PASS: TestFlushFailure/replace-2 (0.01s)
+    --- PASS: TestFlushFailure/replace-3 (0.02s)
+    --- PASS: TestFlushFailure/replace-4 (0.02s)
+    --- PASS: TestFlushFailure/keep-1 (0.00s)
+    --- PASS: TestFlushFailure/keep-2 (0.01s)
+    --- PASS: TestFlushFailure/keep-3 (0.02s)
+    --- PASS: TestFlushFailure/keep-4 (0.01s)
+--- PASS: TestAbruptExit (0.13s)
+    --- PASS: TestAbruptExit/keep-true-step-1 (0.02s)
+    --- PASS: TestAbruptExit/keep-true-step-2 (0.03s)
+    --- PASS: TestAbruptExit/keep-true-step-3 (0.03s)
+    --- PASS: TestAbruptExit/keep-false-step-1 (0.03s)
+    --- PASS: TestAbruptExit/keep-false-step-2 (0.03s)
+--- PASS: TestBadPrepareReadback (0.04s)
+    --- PASS: TestBadPrepareReadback/plan.json (0.01s)
+    --- PASS: TestBadPrepareReadback/new (0.01s)
+    --- PASS: TestBadPrepareReadback/backup (0.01s)
+--- PASS: TestContribute (0.03s)
+--- PASS: TestOverwrite (0.01s)
+--- PASS: TestChanged (0.01s)
+    --- PASS: TestChanged/source (0.01s)
+    --- PASS: TestChanged/dest (0.00s)
+    --- PASS: TestChanged/archive (0.00s)
+    --- PASS: TestChanged/add (0.00s)
+--- PASS: TestOverlap (0.00s)
+--- PASS: TestLink (0.00s)
+--- PASS: TestExclusive (0.00s)
+--- PASS: TestSession (0.01s)
+--- PASS: TestInterruptedInstall (0.03s)
+PASS
+Summary
+PASS TLC 1 Crash.tla
+PASS Test 1 go
+PASS Test 2 go
